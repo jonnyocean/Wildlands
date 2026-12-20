@@ -7,6 +7,7 @@ var dialogue_label: Label
 var active_lines: Array[String] = []
 var line_index: int = 0
 var dialogue_open := false
+var dialogue_opened_frame: int = -1
 
 func _ready() -> void:
 	_build_ui()
@@ -16,9 +17,9 @@ func _ready() -> void:
 	interactor.interaction_requested.connect(_on_interaction_requested)
 
 func _process(_delta: float) -> void:
-	if dialogue_open and Input.is_action_just_pressed("interact"):
+	if dialogue_open and Engine.get_process_frames() > dialogue_opened_frame and Input.is_action_just_pressed("interact"):
 		_advance_dialogue()
-	elif dialogue_open and Input.is_action_just_pressed("ui_cancel"):
+	elif dialogue_open and Engine.get_process_frames() > dialogue_opened_frame and Input.is_action_just_pressed("ui_cancel"):
 		_close_dialogue()
 
 func _build_ui() -> void:
@@ -74,6 +75,7 @@ func show_dialogue(speaker: String, lines: Array[String]) -> void:
 	dialogue_panel.visible = true
 	prompt_label.text = "[E] Next     [Esc] Close"
 	dialogue_open = true
+	dialogue_opened_frame = Engine.get_process_frames()
 
 func _advance_dialogue() -> void:
 	line_index += 1
