@@ -1,0 +1,12 @@
+# Godot generated files
+.godot/
+.import/
+.export/
+.export_presets.cfg
+*.translation
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
