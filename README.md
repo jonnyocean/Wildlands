@@ -37,3 +37,23 @@ The long-term vision is ambitious, but the first playable build should be delibe
 - A simple battle prototype only after movement and encounters are stable
 
 The architecture should support expansion, but the first milestone should remain achievable.
+
+
+## Running the playable prototype
+
+1. Install **Godot 4.3 or newer** (standard build; no add-ons required).
+2. Clone or download this repository.
+3. In Godot Project Manager, choose **Import** and select the repository's `project.godot`.
+4. Open the project and press **F6** only if you want to run the current scene; use **F5** (Run Project) to launch the overworld.
+
+### Controls
+
+- **WASD** or **Arrow keys** — move in eight directions.
+- **E** or **Space** — talk to a nearby character / advance dialogue.
+- **Esc** — close dialogue.
+
+The prototype starts directly in a small outdoor clearing in Verdant Vale. It uses original placeholder shapes and a restrained palette; no external art or plugins are required.
+
+### Current scope
+
+This build implements Milestones 0–1 only: project setup, player movement and collision, camera follow, a compact outdoor map, three NPCs, contextual interaction, and a basic dialogue panel. Creature encounters, taming, combat, quests, saving, and map transitions are intentionally not included yet.
